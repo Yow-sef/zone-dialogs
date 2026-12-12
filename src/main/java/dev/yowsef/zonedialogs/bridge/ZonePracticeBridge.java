@@ -18,7 +18,17 @@ import java.util.Map;
 
 public final class ZonePracticeBridge {
 
+    private static boolean leaderboardErrorLogged;
+
     private ZonePracticeBridge() {}
+
+    /** Logs the first leaderboard API failure so it is not silently shown as "no data". */
+    private static void logLeaderboardError(String call, Throwable t) {
+        if (leaderboardErrorLogged) return;
+        leaderboardErrorLogged = true;
+        java.util.logging.Logger.getLogger("ZoneDialogs").log(java.util.logging.Level.WARNING,
+                "ZonePractice leaderboard API call " + call + " failed (is ZonePractice's API version compatible?)", t);
+    }
 
     @NotNull
     public static List<String> getLadderNames() {
@@ -216,7 +226,8 @@ public final class ZonePracticeBridge {
             List<LeaderboardEntry> entries = ZonePracticeApi.getInstance()
                     .getLeaderboardEntries(toLeaderboardType(metricName), normalizeLadder(ladderName), limit);
             return entries != null ? entries : Collections.emptyList();
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            logLeaderboardError("getLeaderboardEntries", t);
             return Collections.emptyList();
         }
     }
@@ -231,7 +242,8 @@ public final class ZonePracticeBridge {
         try {
             return ZonePracticeApi.getInstance()
                     .getLeaderboardEntry(player, toLeaderboardType(metricName), normalizeLadder(ladderName));
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            logLeaderboardError("getLeaderboardEntry", t);
             return null;
         }
     }
@@ -269,7 +281,8 @@ public final class ZonePracticeBridge {
         try {
             return ZonePracticeApi.getInstance().getLeaderboardPosition(
                     player, toLeaderboardType(metricName), normalizeLadder(ladderName));
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            logLeaderboardError("getLeaderboardPosition", t);
             return -1;
         }
     }

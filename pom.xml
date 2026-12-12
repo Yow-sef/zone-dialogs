@@ -12,7 +12,7 @@
     <description>Paper dialog queue menus for ZonePractice Pro.</description>
 
     <properties>
-        <!-- ZonePracticePro API 2.9 is built for Java 25. -->
+        <!-- ZonePracticePro API 2.12 is built for Java 25. -->
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -45,7 +45,7 @@
         <dependency>
             <groupId>com.github.ZoneDevelopement</groupId>
             <artifactId>ZonePracticePro-Api</artifactId>
-            <version>2.9.0</version>
+            <version>2.12.0</version>
             <scope>provided</scope>
         </dependency>
 
